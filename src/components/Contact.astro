@@ -13,7 +13,7 @@ const links = [
     <p class="lede">Email is the quickest way to reach me. My code lives on GitHub.</p>
     <div class="btns">
       {links.map((l) => (
-        <a href={l.href} style={`--bg: ${l.bg}`} {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
+        <a href={l.href} style={`--bg: ${l.bg}`} {...(/^https?:|\.pdf$/.test(l.href) ? { target: '_blank', rel: 'noopener' } : {})}>
           <span class="t">{l.t}</span><span class="sub">{l.sub}</span>
         </a>
       ))}

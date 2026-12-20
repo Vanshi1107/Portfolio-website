@@ -28,7 +28,7 @@ The tests cover accessibility (axe), keyboard use of the tabs, case-file window 
 | A project (card, case file, project page) | `src/content/projects/<id>.md` (add a file to add a project) |
 | Beyond-code notepads | `src/content/beyond/*.md` |
 | Skills, logos, "Used in" | `src/data/skills.ts`, logo files in `public/logos/` |
-| Links, email, resume | `src/data/site.ts` (set `resumeUrl` and both Resume buttons appear) |
+| Links, email, resume | `src/data/site.ts`; the resume file is `public/Vanshika-Maheshwari-Resume.pdf` (replace it to update) |
 
 ## Deploy (Vercel, free Hobby plan)
 
@@ -54,6 +54,5 @@ Every push to `main` redeploys.
 
 ## Open items
 
-- Resume PDF: add its URL to `src/data/site.ts` after deployment
 - Confirm the LinkedIn URL is complete
 - Check the licence of MetroGo's GTFS data

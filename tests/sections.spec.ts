@@ -19,13 +19,12 @@ test('toolkit shows 22 logos and 3 text tiles', async ({ page }) => {
   await expect(page.locator('#skills .mark')).toHaveText(['C', '{ }', 'SQL']);
 });
 
-test('no phone, no resume link, no footer strip or mockup notes', async ({ page }) => {
+test('no phone in page HTML, no footer strip or mockup notes', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
   const text = await page.locator('body').innerText();
   expect(text).not.toContain('9058225855');
   expect(text).not.toMatch(/Mockup|Digital Universe · 2026|booting|0\d \//);
-  await expect(page.getByRole('link', { name: /Resume/ })).toHaveCount(0);
 });
 
 test('contact links are the real ones', async ({ page }) => {
@@ -63,4 +62,14 @@ test('about text is the owner-approved paragraph', async ({ page }) => {
 test('about has no cousins quote', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#about')).not.toContainText('cousins');
+});
+
+test('Resume buttons in nav and contact open the PDF', async ({ page, request }) => {
+  await page.goto('/');
+  const links = page.getByRole('link', { name: /Resume/ });
+  await expect(links).toHaveCount(2);
+  for (const l of await links.all()) await expect(l).toHaveAttribute('href', '/Vanshika-Maheshwari-Resume.pdf');
+  const res = await request.get('/Vanshika-Maheshwari-Resume.pdf');
+  expect(res.status()).toBe(200);
+  expect(res.headers()['content-type']).toContain('pdf');
 });
