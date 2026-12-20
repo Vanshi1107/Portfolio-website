@@ -88,9 +88,9 @@ Body: one `## Heading` per case-file section, in mockup order (Overview, Problem
 
 **site.ts**: GitHub, LinkedIn, email, `resumeUrl: ''`. When `resumeUrl` is empty, both Resume buttons (nav and contact) are **not rendered**. Adding the URL later makes them appear. (Builder's call: a visible button with no file would be a dead link.)
 
-Mockup-only notes are dropped: "Project text comes from each project README…", "Mockup · sample copy, not final", "Live site: the star sticker can be dragged around", the toolkit logo note, and the case-file hint bar text "On the live site:" (it becomes "Esc closes · □ opens the full page").
+The bottom footer strip of the contact section is removed entirely (owner, 20 Dec 2026): neither "Vanshika Maheshwari · V. / Digital Universe · 2026" nor "Mockup · sample copy, not final" appears. Other mockup-only notes are dropped too: "Project text comes from each project README…", "Live site: the star sticker can be dragged around", the toolkit logo note, and the case-file hint bar text "On the live site:" (it becomes "Esc closes · □ opens the full page").
 
-Logo credit goes in the footer in small text: "Logos: Devicon (MIT), Simple Icons (CC0)". The Devicon MIT licence text is kept in `src/assets/logos/LICENSE-devicon.txt`.
+No visible logo credit on the page (the footer is gone). The Devicon MIT licence text ships with the logos as `public/logos/LICENSE-devicon.txt`, which satisfies MIT's notice requirement; Simple Icons (CC0) needs none.
 
 ## 7. Components and behaviour
 
