@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import TitleBar from './TitleBar.astro';
+import PixelArt from './PixelArt.astro';
+interface Props { entry: CollectionEntry<'projects'> }
+const { entry } = Astro.props;
+const p = entry.data;
+---
+<a class="win" href={`/projects/${entry.id}/`} data-casefile={entry.id}>
+  <TitleBar title={p.file} />
+  <span class="art"><PixelArt art={p.art} /></span>
+  <span class="body">
+    <span class="name">{p.title}</span>
+    <span class="desc">{p.summary}</span>
+    <span class="chips">{p.chips.map((c) => <span class="chip">{c}</span>)}</span>
+    <span class="foot"><span class="status">{p.status}</span><span class="meta">{p.meta}</span></span>
+  </span>
+</a>
+<style>
+  .win { flex: 0 0 320px; scroll-snap-align: start; display: flex; flex-direction: column; text-decoration: none; color: var(--ink); background: var(--grey); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); transition: transform .24s var(--ease-paper), box-shadow .24s var(--ease-paper); }
+  .win:hover, .win:focus-visible { color: var(--ink); transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); }
+  .art { margin: 8px 8px 0; height: 170px; display: flex; align-items: center; justify-content: center; background: var(--cream); border: 1.5px solid var(--ink); background-image: linear-gradient(rgba(42,26,20,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(42,26,20,0.06) 1px, transparent 1px); background-size: 8px 8px; }
+  .body { margin: 8px; padding: 14px; background: var(--white); border: 1.5px solid var(--ink); display: flex; flex-direction: column; gap: 8px; }
+  .name { font-family: var(--serif); font-size: 22px; font-weight: 600; line-height: 1.15; }
+  .desc { font-size: 14px; line-height: 1.5; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-family: var(--mono); font-size: 12px; padding: 3px 8px; border: 1.5px solid var(--ink); background: var(--cream); }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 2px; }
+  .status { font-family: var(--pixel); font-size: 11px; padding: 3px 8px; border: 1.5px solid var(--ink); background: var(--lav); }
+  .meta { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .win:hover, .win:focus-visible { transform: none; } }
+</style>

@@ -1,0 +1,34 @@
+---
+import { site } from '../data/site';
+const links = [
+  { t: 'GitHub', sub: 'github.com/Vanshi1107', bg: 'var(--cream)', href: site.github },
+  { t: 'LinkedIn', sub: 'in/vanshika-maheshwari-9a6504', bg: 'var(--lav)', href: site.linkedin },
+  { t: 'Email', sub: site.email, bg: 'var(--yellow)', href: `mailto:${site.email}` },
+  ...(site.resumeUrl ? [{ t: 'Resume', sub: 'PDF', bg: 'var(--orange)', href: site.resumeUrl }] : []),
+];
+---
+<section id="contact" class="contact">
+  <div class="wrap inner">
+    <h2 class="section-title">Say hello.</h2>
+    <p class="lede">Email is the quickest way to reach me. My code lives on GitHub.</p>
+    <div class="btns">
+      {links.map((l) => (
+        <a href={l.href} style={`--bg: ${l.bg}`} {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
+          <span class="t">{l.t}</span><span class="sub">{l.sub}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .contact { background: var(--ink); color: var(--cream); }
+  .inner { padding-top: clamp(56px, 8vw, 112px); padding-bottom: clamp(56px, 8vw, 112px); display: flex; flex-direction: column; gap: 28px; }
+  .section-title { color: var(--cream); }
+  .lede { margin: 0; font-size: 18px; line-height: 1.6; max-width: 56ch; }
+  .btns { display: flex; flex-wrap: wrap; gap: 22px; padding: 8px 0; }
+  .btns a { display: inline-flex; flex-direction: column; gap: 4px; max-width: 100%; text-decoration: none; color: var(--ink); padding: 12px 18px; min-height: 48px; background: var(--bg); border: 2px solid var(--cream); box-shadow: inset -3px -3px 0 rgba(42,26,20,0.25), inset 3px 3px 0 rgba(255,255,255,0.6), 5px 5px 0 var(--cream); }
+  .btns a:hover { color: var(--ink); }
+  .btns a:focus-visible { outline-color: var(--yellow); }
+  .t { font-family: var(--pixel); font-size: 15px; }
+  .sub { font-family: var(--mono); font-size: 11px; overflow-wrap: anywhere; }
+</style>

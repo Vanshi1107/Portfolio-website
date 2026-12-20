@@ -1,0 +1,20 @@
+---
+import { site } from '../data/site';
+---
+<header class="wrap site-header">
+  <a href="/#top" class="brand" aria-label="V., home">V.</a>
+  <nav aria-label="Main">
+    <a href="/#projects">Projects</a>
+    <a href="/#skills">Skills</a>
+    <a href="/#about">About</a>
+    <a href="/#contact">Contact</a>
+    {site.resumeUrl && <a class="resume" href={site.resumeUrl} target="_blank" rel="noopener">Resume</a>}
+  </nav>
+</header>
+<style>
+  .site-header { padding-top: 22px; padding-bottom: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { font-family: var(--serif); font-size: 34px; font-weight: 600; text-decoration: none; color: var(--ink); }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(14px, 2.5vw, 32px); font-size: 16px; font-weight: 500; }
+  nav a { text-decoration: none; padding: 10px 0; }
+  .resume { font-family: var(--pixel); font-size: 13px; padding: 10px 14px; min-height: 44px; display: inline-flex; align-items: center; background: var(--yellow); border: 2px solid var(--ink); box-shadow: inset -3px -3px 0 #B99A30, inset 3px 3px 0 #FFF3C4; }
+</style>

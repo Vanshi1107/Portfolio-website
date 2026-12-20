@@ -1,0 +1,20 @@
+---
+import TitleBar from './TitleBar.astro';
+interface Props { file: string; title: string; lines: string[]; links?: { label: string; href: string }[] }
+const { file, title, lines, links = [] } = Astro.props;
+---
+<div class="np">
+  <TitleBar title={`${file} — Notepad`} />
+  <div class="pad">
+    <span class="t">{title}</span>
+    <span>{lines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</span>
+    {links.length > 0 && <span class="links">{links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a>)}</span>}
+  </div>
+</div>
+<style>
+  .np { background: var(--grey); border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+  .pad { margin: 6px; padding: 14px 16px; background: var(--white); border: 1.5px solid var(--ink); font-family: var(--mono); font-size: 13px; line-height: 1.6; display: flex; flex-direction: column; gap: 6px; }
+  .t { font-weight: 500; }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .links a { display: inline-block; padding: 6px 0; }
+</style>

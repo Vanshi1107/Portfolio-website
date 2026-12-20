@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import MiniWindow from './MiniWindow.astro';
+import Notepad from './Notepad.astro';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const beyond = (await getCollection('beyond')).sort((a, b) => a.data.order - b.data.order);
+const tabs = [
+  { id: 'projects', label: `Projects (${projects.length})`, bg: 'var(--blueL)', h: 58 },
+  { id: 'beyond', label: `Beyond code (${beyond.length})`, bg: 'var(--blue)', h: 78 },
+];
+---
+<section id="projects" class="wrap work">
+  <h2 class="section-title" id="work-title">Selected work</h2>
+  <div class="folder" data-tabs>
+    <div role="tablist" aria-labelledby="work-title" class="tabs">
+      {tabs.map((t, i) => (
+        <button type="button" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="tab" style={`--bg: ${t.bg}; --h: ${t.h}px; --z: ${3 - i}`}>
+          <span class="tab-label">{t.label} →</span>
+        </button>
+      ))}
+    </div>
+    <div role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" class="panel" style="--bg: var(--blueL)" tabindex="-1">
+      <div class="cards">{projects.map((p) => <MiniWindow entry={p} />)}</div>
+    </div>
+    <div role="tabpanel" id="panel-beyond" aria-labelledby="tab-beyond" class="panel" style="--bg: var(--blue)" tabindex="-1">
+      <div class="notes">{beyond.map((b) => <Notepad file={b.data.file} title={b.data.title} lines={b.data.lines} links={b.data.links} />)}</div>
+    </div>
+  </div>
+</section>
+<style>
+  .work { padding-top: clamp(56px, 8vw, 112px); padding-bottom: 48px; display: flex; flex-direction: column; gap: 28px; }
+  .tabs { display: flex; align-items: flex-end; padding-left: 4px; overflow-x: auto; }
+  .tab { position: relative; flex: 0 0 auto; display: flex; align-items: flex-start; height: var(--h); padding: 12px 40px 0 16px; margin-bottom: -2px; z-index: var(--z); background: var(--bg); border: 2px solid var(--ink); border-radius: 12px 22px 0 0; cursor: pointer; font: inherit; }
+  .tab + .tab { margin-left: -14px; }
+  .tab[aria-selected='true'] { z-index: 5; border-bottom-color: var(--bg); }
+  .tab-label { font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 10px; background: var(--cream); color: var(--ink); border: 1.5px solid var(--ink); white-space: nowrap; }
+  .panel { position: relative; z-index: 4; background: var(--bg); border: 2px solid var(--ink); border-radius: 0 14px 14px 14px; padding: clamp(20px, 3vw, 40px); min-height: 440px; box-shadow: 8px 8px 0 var(--ink); }
+  .panel + .panel { margin-top: 28px; }
+  .panel[hidden] { display: none; }
+  .cards { display: flex; gap: 40px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 14px 18px 6px; }
+  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 28px; padding: 6px 14px 14px 6px; }
+</style>

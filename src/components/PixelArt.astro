@@ -1,0 +1,7 @@
+---
+import { metro, sprout } from '../data/pixelart.mjs';
+interface Props { art: 'metro' | 'sprout'; size?: number }
+const { art, size = 128 } = Astro.props;
+const svg = (art === 'metro' ? metro : sprout)(size);
+---
+<Fragment set:html={svg} />

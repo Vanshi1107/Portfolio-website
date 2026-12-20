@@ -1,0 +1,54 @@
+---
+const rows: [string, string][] = [
+  ['DEGREE', 'B.Tech, Computer Science and Engineering'],
+  ['UNIVERSITY', 'Graphic Era (Deemed to be University)'],
+  ['GRADUATING', '2029'],
+  ['INTERESTS', 'Software development, AI, how things work'],
+  ['BASED IN', 'Dehradun, for college'],
+];
+const pts = '50.0,10.0 61.2,38.6 91.8,40.4 68.1,59.9 75.9,89.6 50.0,73.0 24.1,89.6 31.9,59.9 8.2,40.4 38.8,38.6';
+---
+<section id="about" class="about">
+  <div class="wrap inner">
+    <div class="text">
+      <h2 class="section-title">About me</h2>
+      <p class="pull">Watching my cousins build projects made me curious about what goes on behind the screen.</p>
+      <div class="paras">
+        <p>Hi, I'm Vanshika. I found myself wanting to understand how things worked and, eventually, how I could build something of my own. That curiosity is what got me into computer science, and now I study it at Graphic Era University.</p>
+        <p>I'm interested in software development, AI and learning how technology works behind the scenes. I've worked with languages like C++ and Python, and my projects have taken me into backend development, databases and machine learning.</p>
+        <p>I enjoy projects where I can turn an idea into something real, try out new tools and learn along the way.</p>
+      </div>
+    </div>
+    <div class="card-col" data-sticker-area>
+      <button type="button" class="sticker" aria-label="Star sticker, movable with arrow keys" data-sticker>
+        <svg width="84" height="84" viewBox="0 0 108 108" aria-hidden="true"><g transform="rotate(12 54 54)"><polygon points={pts} fill="#2A1A14" transform="translate(5 5)"></polygon><polygon points={pts} fill="#E9C44E" stroke="#2A1A14" stroke-width="2" stroke-linejoin="round"></polygon></g></svg>
+      </button>
+      <div class="card">
+        <svg class="clip" width="30" height="78" viewBox="-2 -2 40 106" aria-hidden="true"><path d="M26 30 V80 A8 8 0 0 1 10 80 V18 A12 12 0 0 1 34 18 V84 A16 16 0 0 1 2 84 V30" fill="none" stroke="#2A1A14" stroke-width="3.4" stroke-linecap="round"></path></svg>
+        <div class="file">FILE · ABOUT.TXT</div>
+        <dl>
+          {rows.map(([k, v]) => <div class="row"><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .about { border-top: 1.5px solid var(--ink); background: var(--beige); }
+  .inner { padding-top: clamp(56px, 8vw, 112px); padding-bottom: clamp(56px, 8vw, 112px); display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
+  .text { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  .pull { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.3; max-width: 30ch; color: var(--purple); }
+  .paras { display: flex; flex-direction: column; gap: 14px; font-size: 17px; line-height: 1.65; max-width: 62ch; }
+  .paras p { margin: 0; }
+  .card-col { flex: 1 1 340px; min-width: 0; position: relative; padding-top: 24px; }
+  .sticker { position: absolute; top: -14px; right: 8px; z-index: 2; padding: 0; background: none; border: 0; cursor: grab; touch-action: none; }
+  .sticker:active { cursor: grabbing; }
+  .card { position: relative; background: var(--white); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 60px 24px 22px; transform: rotate(-1.2deg); font-family: var(--mono); font-size: 14px; }
+  .clip { position: absolute; top: -26px; left: 36px; }
+  .file { font-size: 12px; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 8px; }
+  dl { margin: 0; border-top: 1.5px solid var(--ink); }
+  .row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(42,26,20,0.3); }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+  @media (max-width: 420px) { .row { grid-template-columns: 1fr; gap: 2px; } }
+</style>

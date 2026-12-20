@@ -1,11 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import WorkFolder from '../components/WorkFolder.astro';
+import Toolkit from '../components/Toolkit.astro';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
 ---
 <Base
   title="Vanshika Maheshwari · Portfolio"
   description="I'm a Computer Science student at Graphic Era University, interested in software development, AI and how technology works behind the scenes."
 >
+  <Header />
   <main id="main">
-    <h1>Vanshika Maheshwari</h1>
+    <Hero />
+    <WorkFolder />
+    <Toolkit />
+    <About />
+    <Contact />
   </main>
 </Base>

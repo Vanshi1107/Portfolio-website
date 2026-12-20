@@ -1,0 +1,6 @@
+---
+import Ctl from './Ctl.astro';
+interface Props { title: string; controls?: string[] }
+const { title, controls = ['_', '□', '×'] } = Astro.props;
+---
+<div class="titlebar"><span>{title}</span><span class="ctls" aria-hidden="true">{controls.map((g) => <Ctl glyph={g} />)}</span></div>
