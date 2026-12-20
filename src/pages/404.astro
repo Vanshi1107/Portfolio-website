@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import TitleBar from '../components/TitleBar.astro';
+---
+<Base title="File not found · Vanshika Maheshwari" description="This page does not exist.">
+  <Header />
+  <main id="main" class="wrap nf">
+    <div class="window" role="alert">
+      <TitleBar title="error.exe" controls={['×']} />
+      <div class="pad">
+        <h1>File not found</h1>
+        <p>There is nothing at this address. It may have moved, or the link has a typo.</p>
+        <a class="btn" href="/">Back to home ▸</a>
+      </div>
+    </div>
+  </main>
+</Base>
+<style>
+  .nf { min-height: 60vh; display: flex; align-items: center; justify-content: center; padding-top: 48px; padding-bottom: 96px; }
+  .window { width: min(440px, 100%); background: var(--grey); border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+  .pad { margin: 6px; padding: 24px; background: var(--white); border: 1.5px solid var(--ink); display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  h1 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 32px; }
+  p { margin: 0; line-height: 1.6; }
+  .btn { font-family: var(--pixel); font-size: 14px; text-decoration: none; color: var(--ink); padding: 12px 18px; min-height: 44px; display: inline-flex; align-items: center; background: var(--orange); border: 2px solid var(--ink); box-shadow: inset -3px -3px 0 #A5551C, inset 3px 3px 0 #F0A266, 4px 4px 0 var(--ink); }
+</style>

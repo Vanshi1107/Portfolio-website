@@ -1,0 +1,44 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Contact from '../../components/Contact.astro';
+import TitleBar from '../../components/TitleBar.astro';
+import CaseFileBody from '../../components/CaseFileBody.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+interface Props { entry: CollectionEntry<'projects'> }
+const { entry } = Astro.props;
+const p = entry.data;
+---
+<Base title={`${p.title} · Vanshika Maheshwari`} description={p.summary}>
+  <Header />
+  <main id="main" class="wrap page">
+    <a class="back" href="/#projects">← Back to all work</a>
+    <article class="window">
+      <TitleBar title={p.file} />
+      <div class="head">
+        <h1>{p.title}</h1>
+        <p class="summary">{p.summary}</p>
+        <p class="meta"><span class="status">{p.status}</span><span>{p.meta}</span></p>
+      </div>
+      <CaseFileBody entry={entry} headingLevel={2} />
+    </article>
+  </main>
+  <footer><Contact /></footer>
+</Base>
+<style>
+  .page { padding-top: 24px; padding-bottom: clamp(56px, 8vw, 112px); display: flex; flex-direction: column; gap: 20px; }
+  .back { font-family: var(--mono); font-size: 14px; padding: 8px 0; align-self: flex-start; }
+  .window { background: var(--grey); border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+  .head { margin: 6px; padding: clamp(20px, 3vw, 36px); background: var(--cream); border: 1.5px solid var(--ink); display: flex; flex-direction: column; gap: 12px; }
+  h1 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(40px, 6vw, 72px); line-height: 1; }
+  .summary { margin: 0; font-size: 18px; line-height: 1.55; max-width: 60ch; }
+  .meta { margin: 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .status { font-family: var(--pixel); font-size: 11px; padding: 3px 8px; border: 1.5px solid var(--ink); background: var(--lav); color: var(--ink); }
+  .window :global(.cf-body) { margin: 0 6px 6px; align-items: flex-start; }
+  .window :global(.cf-index) { position: sticky; top: 12px; }
+</style>
