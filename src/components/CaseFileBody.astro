@@ -1,0 +1,54 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { entry: CollectionEntry<'projects'>; headingLevel?: 2 | 3 }
+const { entry, headingLevel = 3 } = Astro.props;
+const p = entry.data;
+const H = `h${headingLevel}` as 'h2' | 'h3';
+const slug = (t: string) => `${entry.id}-${t.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '')}`;
+const bg: Record<string, string> = { cream: 'var(--cream)', blueL: 'var(--blueL)', lav: 'var(--lav)', yellow: 'var(--yellow)' };
+---
+<div class="cf-body">
+  <nav class="cf-index" aria-label="Case file sections">
+    {p.sections.map((s) => <a href={`#${slug(s.title)}`} data-cf-jump>{s.title}</a>)}
+  </nav>
+  <div class="cf-content" data-casefile-content tabindex="-1">
+    {p.sections.map((s) => (
+      <section id={slug(s.title)} class="cf-section">
+        <H class="cf-h">{s.title}</H>
+        <p>{s.body}</p>
+        {s.kind === 'arch' && (
+          <div class="arch">
+            <ol class="arch-row">
+              {p.arch.map((a, i) => (
+                <li><span class="arch-box" style={`background: ${bg[a.colour]}`}>{a.label}</span>{i < p.arch.length - 1 && <span aria-hidden="true">→</span>}</li>
+              ))}
+            </ol>
+            <span class="arch-note">{p.archNote}</span>
+          </div>
+        )}
+        {s.kind === 'links' && (
+          <div class="links">
+            {p.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a>)}
+          </div>
+        )}
+      </section>
+    ))}
+  </div>
+</div>
+<style>
+  .cf-body { flex: 1 1 auto; min-height: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .cf-index { flex: 1 1 180px; max-width: 220px; min-width: 0; background: var(--cream); border: 1.5px solid var(--ink); padding: 12px 6px; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
+  .cf-index a { font-size: 14px; text-decoration: none; padding: 6px 10px; }
+  .cf-content { flex: 999 1 420px; min-width: 0; min-height: 0; max-height: 100%; overflow-y: auto; background: var(--white); border: 1.5px solid var(--ink); padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; gap: 28px; }
+  .cf-section { display: flex; flex-direction: column; gap: 10px; max-width: 68ch; scroll-margin-top: 12px; }
+  .cf-h { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 26px; }
+  .cf-section p { margin: 0; font-size: 16px; line-height: 1.65; }
+  .arch { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1.5px solid var(--ink); background-image: linear-gradient(rgba(42,26,20,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(42,26,20,0.06) 1px, transparent 1px); background-size: 16px 16px; font-family: var(--mono); font-size: 13px; }
+  .arch-row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .arch-row li { display: inline-flex; align-items: center; gap: 10px; }
+  .arch-box { padding: 10px 14px; border: 2px solid var(--ink); }
+  .arch-note { font-size: 12px; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 14px; }
+  .links a { font-family: var(--pixel); font-size: 14px; text-decoration: none; color: var(--ink); padding: 10px 16px; min-height: 44px; display: inline-flex; align-items: center; background: var(--yellow); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+  @media (max-width: 640px) { .cf-index { max-width: none; flex-basis: 100%; flex-direction: row; flex-wrap: wrap; max-height: 30%; } }
+</style>
