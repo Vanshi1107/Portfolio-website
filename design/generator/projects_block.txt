@@ -1,0 +1,35 @@
+const mk = (prefix, list) => list.map(([title, body, kind]) => ({ title, body, isArch: kind === 'arch', isLinks: kind === 'links', id: prefix + '-' + title.toLowerCase().replace(/[^a-z]+/g, '-'), href: '#' + prefix + '-' + title.toLowerCase().replace(/[^a-z]+/g, '-') }));
+const box = (list) => list.map(([label, bg], i) => ({ label, style: 'background: ' + bg, arrow: i < list.length - 1 ? '→' : '' }));
+const PROJECTS = {
+metro: { title: 'MetroGo', url: '/projects/metrogo',
+arch: box([['Browser: HTML, CSS, JS', '#F3EAD3'], ['C++ server (cpp-httplib)', '#8FAAD3'], ['Router · Planner · Fares', '#BDB6DE'], ['SQLite', '#E9C44E']]),
+archNote: 'Simplified from the project README. An offline importer turns the DMRC GTFS feed into the SQLite database.',
+links: [{ label: 'Live site', href: 'https://metro-planner-rosy.vercel.app/' }, { label: 'GitHub', href: 'https://github.com/Vanshi1107/Metro-Route-Planner' }],
+sections: mk('metro', [
+['Overview', 'A Delhi Metro journey planner for people who are new to the metro. Pick a start, a destination and what matters most; get the route, where to change, the time and the fare. Built for a project-based learning course by a team of three: Vanshika Maheshwari, Harshita Agrawal and Priyanshi Tamta.'],
+['Problem', 'Most metro apps assume you already know what "towards Rithala" or "change at Kashmere Gate" means. MetroGo is built for someone who has just arrived in Delhi, and spells out the direction and every change in plain steps.'],
+['Features', 'Fastest, cheapest and fewest-changes routes shown side by side. Search that understands line names and misspellings. Each journey drawn as a bar of coloured line blocks. Fares that follow DMRC distance slabs and say "fare not computed" instead of guessing. Accounts with saved journeys. An admin page to pause stations or suspend lines, with an impact preview first and every change logged.'],
+['Tech stack', 'C++17, SQLite, cpp-httplib, plain HTML, CSS and JavaScript, Leaflet with OpenStreetMap, CMake and Docker. Backend on Fly.io, site on Vercel.'],
+['Architecture', 'One C++ program keeps its logic in libraries and its data in one SQLite file. Every station has a platform node and one train node per direction, so a route can never turn round between stations.', 'arch'],
+['Key decision', 'The course recommended Bellman-Ford, so Dijkstra was removed. Measured over 524 searches on the real network, Bellman-Ford took 84 ms against Dijkstra 27 ms, with about 29 times as many edge checks. A single search still takes a fraction of a millisecond, so users never feel the difference.'],
+['My contribution', 'I built the login pages, worked on the SQLite database, contributed to the route-planning logic and handled testing and verification.'],
+['Testing', 'A separately written solver checks the router on every pair of stations. 12 C++ test programs, 101 search checks over all 262 station names, and fare distances cross-checked with Floyd-Warshall.'],
+['Results & limitations', 'Working and deployed. Not yet compared with the official DMRC planner. The timetable data is from August 2023 and its calendar ended on 31 December 2025. Not yet tried by first-time riders. The time to change trains is a 240-second placeholder, and there are no fares for the Aqua Line or Rapid Metro.'],
+['Links', 'The live site and the source code.', 'links'],
+]) },
+root: { title: 'Student Root', url: '/projects/student-root',
+arch: box([['React 19 + Vite', '#F3EAD3'], ['FastAPI', '#8FAAD3'], ['Repository layer (SQLAlchemy 2.0)', '#BDB6DE'], ['PostgreSQL', '#E9C44E']]),
+archNote: 'Simplified from the project README. The ML service (logistic regression, explanations, recommendations) sits beside the API and knows nothing about the database.',
+links: [{ label: 'Live demo', href: 'https://student-root.vercel.app/' }],
+sections: mk('root', [
+['Overview', 'Student Root helps college advisors, student-affairs staff and mentors see which students may need support, record what was done and follow it through. A solo personal project, built in 2026.'],
+['Problem', 'A student rarely decides to drop out overnight. Low attendance, falling grades, missed assignments, stress and money pressure build up over time, and the signals are scattered.'],
+['Features', 'A dashboard with a priority queue and open or overdue interventions. Student records with search, filters and full history. Assessments that give a risk band, contributing factors and possible support, saved as history that cannot be edited. Interventions from creation to completion, where closed ones cannot be reopened and a follow-up is offered instead. Advisor caseloads and an About-the-model page. Light and dark themes, down to phone width.'],
+['Tech stack', 'React 19 and Vite with no router, state or chart library; Python, FastAPI, SQLAlchemy 2.0 and Alembic; PostgreSQL; scikit-learn logistic regression. Site on Vercel, API on Render.'],
+['Architecture', 'Browser to FastAPI to a repository layer to PostgreSQL, with the schema created only through Alembic migrations.', 'arch'],
+['Key decision', 'Built to support, not to label. A risk band ranks who needs attention first (top ~10% High, next ~20% Elevated); it is not a prediction of what a student will do. Factors are shown as associations, not causes, and the app never acts on a student by itself. Error messages never repeat what was typed, and logs contain no student data.'],
+['My contribution', 'Everything: a solo project, from the model to the API, database and interface.'],
+['Results & limitations', 'Test ROC-AUC 0.82, against 0.80 for a baseline that uses GPA alone, so the model adds little over GPA on this dataset. Dataset: ' + OI + '. The demo holds fictional records only and has no login. The model was trained on a public Kaggle dataset of unverified origin and is not validated for any real institution. No automated frontend tests yet.'],
+['Links', 'The live demo with fictional sample data.', 'links'],
+]) },
+};

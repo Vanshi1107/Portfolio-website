@@ -1,0 +1,17 @@
+const GROUPS = [
+['languages/', ['Python', 'C', 'C++', 'JavaScript']],
+['ai-llm/', ['LangChain', 'LangGraph']],
+['ml-data/', ['scikit-learn', 'Pandas', 'NumPy']],
+['backend-apis/', ['FastAPI', 'Node.js', 'REST APIs']],
+['frontend/', ['React', 'HTML', 'CSS', 'Tailwind CSS', 'Streamlit']],
+['databases/', ['PostgreSQL', 'SQLite', 'SQL', 'MongoDB']],
+['tools-deploy/', ['Git', 'GitHub', 'VS Code', 'Vercel']],
+];
+const MARK = { 'REST APIs': '{ }', 'SQL': 'SQL' };
+const USED = {
+'Python': 'Student Root', 'C++': 'MetroGo', 'JavaScript': 'MetroGo', 'scikit-learn': 'Student Root',
+'FastAPI': 'Student Root', 'REST APIs': 'MetroGo, Student Root', 'React': 'Student Root',
+'HTML': 'MetroGo, Student Root', 'CSS': 'MetroGo, Student Root', 'PostgreSQL': 'Student Root',
+'SQLite': 'MetroGo', 'SQL': 'MetroGo, Student Root', 'Git': 'MetroGo, Student Root',
+'GitHub': 'MetroGo', 'Vercel': 'MetroGo, Student Root',
+};
