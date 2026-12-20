@@ -51,3 +51,11 @@ test('reduced motion stops every animation', async ({ browser }) => {
   expect(running).toBe(0);
   await ctx.close();
 });
+
+test('about text is the owner-approved paragraph', async ({ page }) => {
+  await page.goto('/');
+  const paras = page.locator('#about .paras p');
+  await expect(paras).toHaveText([
+    "I'm Vanshika, a Computer Science student at Graphic Era University. Most of my time goes into learning, working on projects and exploring different areas of technology. I'm particularly interested in AI and software development, and I'm still discovering where I want to take that interest.",
+  ]);
+});
