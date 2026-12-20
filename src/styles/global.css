@@ -1,0 +1,70 @@
+/* Design tokens: palette from design/generator/home.js (object C). */
+:root {
+  --cream: #F3EAD3;
+  --beige: #E8DCC2;
+  --ink: #2A1A14;
+  --muted: #6B5A4E;
+  --indigo: #2F3466;
+  --blue: #5B7DB1;
+  --blueL: #8FAAD3;
+  --purple: #4A3B7C;
+  --lav: #BDB6DE;
+  --teal: #2E8079;
+  --tealL: #8CC7BF;
+  --orange: #D2702A;
+  --yellow: #E9C44E;
+  --grey: #C9C3B5;
+  --white: #FFFDF6;
+  --bevel-dark: #9A9385;
+
+  --serif: 'Fraunces Variable', Georgia, serif;
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --pixel: 'Silkscreen', monospace;
+
+  --ease-paper: cubic-bezier(.2, .8, .2, 1);
+  --wrap: 1280px;
+  --gutter: clamp(20px, 4vw, 48px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--ink); }
+a:hover { color: var(--purple); }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+  outline: 3px dashed var(--purple);
+  outline-offset: 4px;
+}
+img, svg { max-width: 100%; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 14px; background: var(--yellow); border: 2px solid var(--ink); font-family: var(--mono); }
+.skip-link:focus { top: 12px; }
+
+h2.section-title { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.05; }
+
+/* Win98 control box (decorative) */
+.ctl { width: 18px; height: 16px; display: inline-flex; align-items: center; justify-content: center; background: var(--grey); border: 1.5px solid var(--ink); box-shadow: inset -2px -2px 0 var(--bevel-dark), inset 2px 2px 0 #FFFFFF; font-family: var(--mono); font-size: 11px; line-height: 1; color: var(--ink); }
+.titlebar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--purple); color: var(--cream); padding: 5px 6px 5px 10px; font-family: var(--pixel); font-size: 12px; letter-spacing: 0.02em; }
+.ctls { display: inline-flex; gap: 3px; }
+
+/* Motion: paper eases, pixels step. */
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes stepin { from { transform: translateX(-14px); } }
+@keyframes settle { from { transform: translateY(16px) rotate(-5deg); } }
+@keyframes drift { 50% { transform: translateY(-3px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
