@@ -20,7 +20,10 @@ export function initCaseFiles(): void {
   document.querySelectorAll<HTMLDialogElement>('dialog[data-casefile-dialog]').forEach((dlg) => {
     const content = dlg.querySelector<HTMLElement>('[data-casefile-content]');
     dlg.querySelector('[data-casefile-close]')?.addEventListener('click', () => dlg.close());
-    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); // backdrop click
+    // Backdrop click closes, but only if the press also started on the backdrop (not a text-selection drag).
+    let downOnBackdrop = false;
+    dlg.addEventListener('pointerdown', (e) => { downOnBackdrop = e.target === dlg; });
+    dlg.addEventListener('click', (e) => { if (downOnBackdrop && e.target === dlg) dlg.close(); });
     dlg.addEventListener('close', () => { unlock(); opener?.focus(); opener = null; });
     dlg.querySelectorAll<HTMLAnchorElement>('a[data-cf-jump]').forEach((a) => {
       a.addEventListener('click', (e) => {

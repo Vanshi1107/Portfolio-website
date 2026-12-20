@@ -29,5 +29,10 @@ export function initSkills(): void {
   };
   tiles.forEach((t) => t.addEventListener('click', () => (active === t ? close(false) : open(t))));
   win.querySelector('[data-skillclose]')?.addEventListener('click', () => close(true));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && active) close(true); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !active) return;
+    if (document.querySelector('dialog[open]')) return; // the case file handles this Esc
+    const f = document.activeElement;
+    close(f === active || win.contains(f)); // only pull focus back if it was on the tile or window
+  });
 }
